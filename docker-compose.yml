@@ -1,0 +1,22 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: regintel-db
+    environment:
+      POSTGRES_USER: regintel
+      POSTGRES_PASSWORD: regintel
+      POSTGRES_DB: regintel
+      # Deterministic text search behaviour across dev machines.
+      LANG: C.UTF-8
+    ports:
+      - "5433:5432"
+    volumes:
+      - regintel-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U regintel -d regintel"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  regintel-pgdata:

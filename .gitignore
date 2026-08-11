@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Immutable raw API responses (large, re-fetchable). Keep the directory shape only.
+data/raw/
+evals/results/
